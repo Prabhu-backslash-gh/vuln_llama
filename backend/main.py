@@ -9,6 +9,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import RedirectResponse
 from app.api.routers.chat import chat_router
+from app.api.routers.lab import lab_router
 from app.settings import init_settings
 
 
@@ -37,6 +38,7 @@ if environment == "dev":
 
 
 app.include_router(chat_router, prefix="/api/chat")
+app.include_router(lab_router, prefix="/api/lab")
 
 
 if __name__ == "__main__":
